@@ -2,10 +2,8 @@ name: Cooldown Retry Dispatcher
 
 on:
   schedule:
-    # Hourly tick offset from top-of-hour load (keeps private-repo
-    # Actions minutes low; vote fires within an hour of eligibility).
-    # Workflow stays disabled unless a cooldown artifact exists.
-    - cron: '7 * * * *'
+    # Offset from top-of-hour load; workflow stays disabled unless cooldown exists.
+    - cron: '2,7,12,17,22,27,32,37,42,47,52,57 * * * *'
   workflow_dispatch:
 
 concurrency:
